@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RH 2030 — Diaporama Neo Brutalism</title>
+  <style>
+    :root {
+      --bg: #f6f2ff;
+      --ink: #111;
+      --paper: #fff;
+      --accent: #ffe600;
+      --accent-2: #35d0ff;
+      --accent-3: #ff58b1;
+      --ok: #57ff5f;
+      --danger: #ff4d4d;
+      --border: 4px;
+      --radius: 18px;
+      --shadow: 10px 10px 0 #000;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", "Arial Black", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 20%, var(--accent) 0 18%, transparent 19%),
+        radial-gradient(circle at 80% 10%, var(--accent-2) 0 14%, transparent 15%),
+        radial-gradient(circle at 90% 80%, var(--accent-3) 0 16%, transparent 17%),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+
+    .deck {
+      width: min(1100px, 100%);
+      background: var(--paper);
+      border: var(--border) solid #000;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-bottom: var(--border) solid #000;
+      background: #fff;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.7rem;
+      border: 3px solid #000;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 200px;
+      height: 16px;
+      border: 3px solid #000;
+      border-radius: 999px;
+      overflow: hidden;
+      background: repeating-linear-gradient(45deg, #fff, #fff 8px, #ececec 8px, #ececec 16px);
+    }
+
+    .progress {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent-3), var(--accent-2));
+      transition: width 240ms ease;
+    }
+
+    .slides {
+      position: relative;
+      min-height: 580px;
+      padding: 2rem;
+    }
+
+    .slide {
+      display: none;
+      animation: pop 300ms ease;
+    }
+
+    .slide.active { display: block; }
+
+    @keyframes pop {
+      from { transform: translateY(12px) scale(0.985); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    h1, h2 {
+      margin: 0 0 1rem;
+      line-height: 1.1;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    h1 { font-size: clamp(1.7rem, 4vw, 3.5rem); }
+    h2 { font-size: clamp(1.4rem, 3vw, 2.7rem); }
+
+    p, li {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 1.2rem;
+    }
+
+    .card {
+      border: 4px solid #000;
+      border-radius: 14px;
+      padding: 1rem;
+      background: #fff;
+      box-shadow: 6px 6px 0 #000;
+    }
+
+    .card strong {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      background: var(--accent);
+      border: 2px solid #000;
+      padding: 0.2rem 0.45rem;
+    }
+
+    .kpi {
+      display: inline-block;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      background: var(--ok);
+      border: 4px solid #000;
+      padding: 0.3rem 0.8rem;
+      border-radius: 12px;
+      box-shadow: 5px 5px 0 #000;
+      margin: 0.4rem 0 0.8rem;
+    }
+
+    .quote {
+      border-left: 8px solid #000;
+      background: #fdf3ff;
+      padding: 1rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 1rem 0 0;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-top: var(--border) solid #000;
+      background: #fff;
+      flex-wrap: wrap;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.7rem;
+    }
+
+    button {
+      border: 3px solid #000;
+      border-radius: 12px;
+      padding: 0.6rem 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      background: var(--accent-2);
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    button:hover { transform: translate(-1px, -1px); }
+    button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
+
+    .hint {
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: #fff6c4;
+      border: 2px dashed #000;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .danger {
+      background: #ffd6d6;
+      border: 3px solid #000;
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin-top: 1rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 1rem; }
+      .slides { min-height: 520px; padding: 1.2rem; }
+      .toolbar, .footer { padding: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="Diaporama RH">
+    <div class="toolbar">
+      <span class="badge">Neo Brutalism Deck</span>
+      <div class="progress-wrap" aria-label="progression des slides">
+        <div class="progress" id="progress"></div>
+      </div>
+      <span id="counter" class="badge">1 / 7</span>
+    </div>
+
+    <section class="slides" id="slides">
+      <article class="slide active">
+        <h1>RH 2030<br>le facteur humain devient le moteur business</h1>
+        <p>Une vision percutante pour des équipes plus engagées, plus performantes et plus résilientes.</p>
+        <div class="quote">“Les RH ne sont plus une fonction support : elles dessinent l'avantage concurrentiel.”</div>
+      </article>
+
+      <article class="slide">
+        <h2>Les 4 tensions majeures</h2>
+        <div class="grid">
+          <div class="card"><strong>Attraction</strong><p>Talents rares, exigences fortes, marque employeur déterminante.</p></div>
+          <div class="card"><strong>Fidélisation</strong><p>L'expérience collaborateur prime sur la simple rémunération.</p></div>
+          <div class="card"><strong>Compétences</strong><p>Upskilling permanent face à l'IA, à l'automatisation et aux nouveaux métiers.</p></div>
+          <div class="card"><strong>Culture</strong><p>Aligner autonomie, sens, performance et inclusion au quotidien.</p></div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <h2>Expérience collaborateur = KPI stratégique</h2>
+        <span class="kpi">+31%</span>
+        <p>de performance collective observée quand les employés sentent que leur progression est réellement soutenue.</p>
+        <ul>
+          <li>Onboarding narratif et personnalisé.</li>
+          <li>Manager coach et non contrôleur.</li>
+          <li>Rituels d'écoute active mensuels.</li>
+        </ul>
+      </article>
+
+      <article class="slide">
+        <h2>RH augmentées par la data & l'IA</h2>
+        <div class="grid">
+          <div class="card"><strong>Prévoir</strong><p>Anticiper les départs, besoins et zones de surcharge.</p></div>
+          <div class="card"><strong>Personnaliser</strong><p>Plans de carrière et formation adaptés à chaque profil.</p></div>
+          <div class="card"><strong>Accélérer</strong><p>Recrutement plus rapide sans sacrifier la qualité humaine.</p></div>
+        </div>
+        <p class="danger">Attention : IA responsable obligatoire (biais, transparence, gouvernance).</p>
+      </article>
+
+      <article class="slide">
+        <h2>Nouveau contrat social</h2>
+        <ul>
+          <li><strong>Flexibilité intelligente :</strong> hybride, asynchrone, objectifs clairs.</li>
+          <li><strong>Leadership distribué :</strong> confiance, clarté, feedback rapide.</li>
+          <li><strong>Santé mentale :</strong> prévention, charge réaliste, droit à la déconnexion.</li>
+          <li><strong>Inclusion :</strong> politiques visibles + indicateurs suivis.</li>
+        </ul>
+      </article>
+
+      <article class="slide">
+        <h2>Plan d'action 90 jours</h2>
+        <div class="grid">
+          <div class="card"><strong>Jours 1-30</strong><p>Audit flash : engagement, friction recrutement, turnover.</p></div>
+          <div class="card"><strong>Jours 31-60</strong><p>Pilotes : onboarding premium + parcours compétences.</p></div>
+          <div class="card"><strong>Jours 61-90</strong><p>Mesure d'impact : eNPS, productivité, rétention.</p></div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <h2>Conclusion</h2>
+        <p>Les RH magnifiques de demain combinent design d'expérience, rigueur opérationnelle et courage culturel.</p>
+        <div class="quote">Faites des RH votre studio de transformation — pas seulement votre back-office.</div>
+      </article>
+    </section>
+
+    <div class="footer">
+      <div class="controls">
+        <button id="prev" type="button" aria-label="slide précédente">← Précédent</button>
+        <button id="next" type="button" aria-label="slide suivante">Suivant →</button>
+      </div>
+      <div class="hint">Astuce : utilise ← → ou Espace pour naviguer.</div>
+    </div>
+  </main>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    const nextBtn = document.getElementById('next');
+    const prevBtn = document.getElementById('prev');
+    let index = 0;
+
+    function render() {
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      counter.textContent = `${index + 1} / ${slides.length}`;
+      progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+    }
+
+    function next() {
+      if (index < slides.length - 1) {
+        index += 1;
+        render();
+      }
+    }
+
+    function prev() {
+      if (index > 0) {
+        index -= 1;
+        render();
+      }
+    }
+
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', prev);
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === ' ') {
+        event.preventDefault();
+        next();
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        prev();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
